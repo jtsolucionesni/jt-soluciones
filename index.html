@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JT Soluciones Digitales</title>
+<meta name="description" content="Aplicaciones y páginas para negocios en Matagalpa. Fiado, caja, citas, pedidos y más.">
+<meta property="og:title" content="JT Soluciones Digitales">
+<meta property="og:description" content="Aplicaciones para tu negocio en Matagalpa. Mira el catálogo y cotiza por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://TU-LINK.github.io/TU-REPO/jt.png">
+<meta property="og:url" content="https://TU-LINK.github.io/TU-REPO/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5c542">
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0f0f12;color:#fff;padding-bottom:132px}
+header{padding:22px 16px;text-align:center;background:linear-gradient(135deg,#17171d,#26221a)}
+.logo{font-size:46px;font-weight:900;color:#f5c542;letter-spacing:2px;cursor:pointer;user-select:none}
+.sub{color:#ddd;margin-top:4px}
+.promo{background:#f5c542;color:#111;padding:10px;border-radius:12px;font-weight:bold;margin:14px auto;max-width:520px}
+input,select{width:92%;max-width:520px;padding:13px;border-radius:12px;border:1px solid #444;background:#1c1c22;color:#fff;font-size:16px;margin:8px auto;display:block}
+h2{padding:8px 16px 0;color:#f5c542}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+.card{background:#1b1b22;border:1px solid #333;border-radius:16px;padding:14px;cursor:pointer}
+.icono{font-size:34px}.nombre{font-weight:bold;font-size:17px;margin:8px 0 4px}
+.desc{color:#bbb;font-size:14px;min-height:38px}
+.precio{color:#7CFC9A;font-weight:bold;margin-top:8px}.tipo{color:#f5c542;font-size:13px}
+.panel{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:flex-end;z-index:20}
+.hoja{background:#191920;width:100%;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px}
+.ventana{position:fixed;inset:0;background:#0f0f12;z-index:30;display:none;overflow:auto;padding-bottom:30px}
+.ventanaCabecera{position:sticky;top:0;background:#17171d;padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}
+.planes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan{border-radius:16px;padding:14px;background:#22222b;border:2px solid #333;cursor:pointer}
+.plan.sel{border-color:#f5c542}.basico{color:#7CFC9A}.premium{color:#f5c542}
+button{border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer}
+.btn{background:#25D366;color:#fff;width:100%;margin-top:14px}
+.cerrar{background:#333;color:#fff;padding:9px 14px}
+.seccion{background:#1b1b22;border:1px solid #333;border-radius:16px;padding:16px;margin:14px;line-height:1.55}
+footer{text-align:center;color:#999;padding:24px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(18,18,24,.97);border-top:1px solid #333;padding:8px 8px 10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
+.chip{white-space:nowrap;background:#22222a;color:#fff;border:1px solid #444;padding:9px 13px;border-radius:20px;font-size:14px}
+.chip.activo{background:#f5c542;color:#111}
+.nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.nav button{background:#22222a;color:#fff;padding:12px}
+.nav .doradoBtn{background:#f5c542;color:#111}
+.accesoFondo{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.acceso{background:#111118;border:1px solid #f5c542;border-radius:22px;padding:26px 22px;width:100%;max-width:380px;text-align:center;box-shadow:0 0 34px rgba(245,197,66,.35)}
+.acceso .logo{font-size:40px}
+.acceso h3{margin:8px 0 4px;color:#fff}
+.acceso p{color:#bbb;font-size:14px}
+.claveFila{display:flex;gap:8px;align-items:center}
+.claveFila input{flex:1;width:auto;margin:10px 0;letter-spacing:3px;text-align:center}
+.ojo{background:#22222a;color:#fff;padding:13px}
+.btnAcceso{background:linear-gradient(90deg,#f5c542,#ffdf7e);color:#111;width:100%}
+.btnCancelar{background:transparent;color:#999;width:100%;padding:10px}
+.errorClave{color:#ff5c5c;min-height:20px;font-weight:bold}
+.temblar{animation:temblar .35s}
+@keyframes temblar{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.planes{grid-template-columns:1fr}}
+</style>
+</head>
+<body><style>
+.consola{background:#05070d;min-height:100vh;padding:16px;font-family:Consolas,monospace}
+.consola h3{color:#00d4ff;margin:0;letter-spacing:2px}
+.estado{color:#00ff9d;font-size:13px;margin-top:4px}
+.punto{display:inline-block;width:9px;height:9px;border-radius:50%;background:#00ff9d;animation:parpadeo 1s infinite}
+@keyframes parpadeo{50%{opacity:.25}}
+.marcadores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.marcador{background:#0a1220;border:1px solid #1e3a5f;border-radius:14px;padding:12px}
+.marcador small{color:#7fb3d5}.marcador b{display:block;font-size:24px;color:#fff;margin-top:4px}
+.dorado{color:#f5c542!important}.verde{color:#00ff9d!important}.celeste{color:#00d4ff!important}
+.bloque{background:#0a1220;border:1px solid #1e3a5f;border-radius:16px;padding:14px;margin:12px 0}
+.bloque h4{margin:0 0 10px;color:#cfe8ff;letter-spacing:1px}
+.meta{height:16px;background:#12233d;border-radius:20px;overflow:hidden}
+.meta div{height:100%;background:linear-gradient(90deg,#00d4ff,#00ff9d,#f5c542);transition:.6s}
+.fila{display:flex;justify-content:space-between;color:#cfe8ff;font-size:14px;margin:7px 0;gap:10px}
+.barraFila{margin:9px 0;color:#cfe8ff;font-size:13px}
+.barraFondo{height:14px;background:#12233d;border-radius:8px;overflow:hidden;margin-top:4px}
+.barraValor{height:100%;background:linear-gradient(90deg,#0077ff,#00d4ff);border-radius:8px}
+.pastel{width:170px;height:170px;border-radius:50%;margin:12px auto;border:8px solid #12233d}
+.leyenda{color:#cfe8ff;font-size:14px;line-height:1.7}
+table{width:100%;border-collapse:collapse;color:#cfe8ff;font-size:13px}
+th,td{border-bottom:1px solid #1e3a5f;padding:8px 4px;text-align:left}th{color:#00d4ff}
+.consola input,.consola select{width:100%;max-width:none;background:#05070d;border:1px solid #1e3a5f;color:#fff}
+.btnConsola{background:linear-gradient(90deg,#0077ff,#00d4ff);color:#fff;width:100%}
+.btnClave{background:#12233d;color:#00d4ff;width:100%;margin-top:10px;border:1px solid #1e3a5f}
+.salir{background:#f5c542;color:#111;padding:10px 14px}
+.vacio{color:#7fb3d5;text-align:center;padding:18px}
+.googleFila{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#05070d;border:1px solid #1e3a5f;border-radius:14px;padding:12px;margin:9px 0;color:#cfe8ff}
+.googleFila button{padding:10px 12px;font-size:14px}
+</style>
+<header>
+<div class="logo" onclick="toqueLogo()">JT</div>
+<div style="font-size:22px;font-weight:bold">Soluciones Digitales</div>
+<div class="sub">Aplicaciones y páginas para negocios en Matagalpa</div>
+<div class="promo">🎉 20% de descuento para los primeros clientes</div>
+<input id="buscar" placeholder="🔎 Buscar: fiado, citas, precios..." oninput="pintar()">
+</header>
+<main id="catalogo"></main>
+<footer>JT Soluciones Digitales · Matagalpa, Nicaragua<br>Hecho para negocios que quieren crecer</footer>
+<div class="dock">
+<div class="chips" id="chips"></div>
+<div class="nav">
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠 Catálogo</button>
+<button onclick="compartirJT()">📤 Compartir</button>
+<button class="doradoBtn" onclick="abrirInfo()">ℹ️ Información</button>
+</div>
+</div>
+<div class="panel" id="panel"><div class="hoja">
+<button class="cerrar" onclick="cerrar()" style="float:right">✕</button>
+<div id="detalle"></div>
+</div></div>
+<div class="ventana" id="infoVentana">
+<div class="ventanaCabecera"><b style="color:#f5c542;font-size:20px">ℹ️ Información JT</b>
+<button class="cerrar" onclick="cerrarInfo()">← Volver</button></div>
+<div class="seccion"><b>🌐 Página con enlace contra 📱 Aplicación</b><br><br>
+<b>Enlace:</b> como un volante que vive en internet. Se manda por WhatsApp y QR, el cliente lo abre sin descargar nada y se actualiza solo. Ideal para lista de precios, cartas e invitaciones.<br><br>
+<b>Aplicación:</b> como el cuaderno, pero en tu teléfono. Queda instalada con su icono, abre sin internet y guarda tus datos ahí mismo. Ideal para fiado, caja e inventario.<br><br>
+Cada producto ya trae el suyo incluido, no pagas extra por eso.</div>
+<div class="seccion"><b>🛡️ Garantía JT</b><br>50% al empezar y 50% cuando quede funcionando en tu teléfono. Si no funciona, no pagas el resto.</div>
+<div class="seccion"><b>📋 Proceso</b><br>1. Eliges tu producto<br>2. Cotizas por WhatsApp<br>3. Pagas el 50%<br>4. Te lo dejo funcionando y pagas el resto</div>
+<div class="seccion"><b>☁️ Sincronización Google</b><br>Respaldo en Drive, ventas en Google Sheets y citas en Calendar. Tus datos a salvo aunque cambies de teléfono.</div>
+<div class="seccion"><b>📤 Comparte JT</b><br>Toca el botón Compartir abajo y manda el catálogo por WhatsApp o Facebook con su tarjeta bonita.</div>
+</div>
+<div class="ventana" id="consolaVentana"><div class="consola" id="consola"></div></div>
+<div class="accesoFondo" id="accesoFondo">
+<div class="acceso" id="accesoCaja">
+<div class="logo">JT</div>
+<h3 id="accesoTitulo">Acceso del dueño</h3>
+<p id="accesoTexto">Escribe tu clave secreta</p>
+<div class="claveFila">
+<input id="accesoClave" type="password" placeholder="••••••••" autocomplete="off" onkeydown="if(event.key==='Enter')confirmarAcceso()">
+<button class="ojo" onclick="verClave()">👁️</button>
+</div>
+<div class="errorClave" id="accesoError"></div>
+<button class="btnAcceso" id="accesoBoton" onclick="confirmarAcceso()">Entrar a la consola</button>
+<button class="btnCancelar" onclick="cerrarAcceso()">Cancelar</button>
+</div>
+</div>
+<input type="file" id="archivoRespaldo" accept=".json" style="display:none" onchange="restaurarRespaldo(event)"><script>
+const WHATSAPP="50586288595";
+const productos=[
+{sec:"Negocios",icono:"📒",nombre:"Control de fiado",desc:"Quién te debe y cuánto, sin cuaderno",b:1200,p:2500,tiempo:"2 a 3 días",tipo:"Aplicación"},
+{sec:"Negocios",icono:"💰",nombre:"Caja y ventas del día",desc:"Lo que vendiste hoy, claro y rápido",b:1500,p:3000,tiempo:"2 a 3 días",tipo:"Aplicación"},
+{sec:"Negocios",icono:"📦",nombre:"Inventario",desc:"Qué tienes y qué se está acabando",b:1800,p:3500,tiempo:"3 a 4 días",tipo:"Aplicación"},
+{sec:"Negocios",icono:"🧾",nombre:"Facturas y recibos",desc:"Recibos bonitos para tus clientes",b:1000,p:2200,tiempo:"2 días",tipo:"Aplicación"},
+{sec:"Negocios",icono:"🏪",nombre:"Tienda completa",desc:"Ventas, inventario y fiado en uno",b:4500,p:8000,tiempo:"7 a 10 días",tipo:"Aplicación"},
+{sec:"Comida",icono:"🍽️",nombre:"Carta digital QR",desc:"Tu menú en el teléfono del cliente",b:800,p:1800,tiempo:"1 a 2 días",tipo:"Enlace"},
+{sec:"Comida",icono:"🛵",nombre:"Pedidos por WhatsApp",desc:"El cliente pide y te llega listo",b:1500,p:3000,tiempo:"3 días",tipo:"Enlace"},
+{sec:"Comida",icono:"🥤",nombre:"Lista de precios",desc:"Precios que se actualizan solos",b:500,p:1200,tiempo:"1 día",tipo:"Enlace"},{sec:"Belleza",icono:"💈",nombre:"Citas y turnos",desc:"Barberías y salones sin desorden",b:1200,p:2500,tiempo:"2 a 3 días",tipo:"Aplicación"},
+{sec:"Belleza",icono:"💅",nombre:"Catálogo de servicios",desc:"Precios y fotos de tu trabajo",b:700,p:1600,tiempo:"1 a 2 días",tipo:"Enlace"},
+{sec:"Estudiantes",icono:"🧮",nombre:"Calculadora de notas",desc:"Sabe cuánto necesitas para pasar",b:300,p:700,tiempo:"1 día",tipo:"Aplicación"},
+{sec:"Estudiantes",icono:"📚",nombre:"Horario de clases",desc:"Tu horario bonito en el teléfono",b:250,p:600,tiempo:"1 día",tipo:"Aplicación"},
+{sec:"Estudiantes",icono:"💌",nombre:"Carta digital",desc:"Una carta bonita para compartir",b:300,p:800,tiempo:"1 día",tipo:"Enlace"},
+{sec:"Eventos",icono:"🎉",nombre:"Invitación digital",desc:"Cumpleaños, bodas y quince años",b:500,p:1200,tiempo:"1 a 2 días",tipo:"Enlace"},
+{sec:"Eventos",icono:"📸",nombre:"Álbum del evento",desc:"Fotos reunidas en un solo enlace",b:700,p:1500,tiempo:"2 días",tipo:"Enlace"},
+{sec:"Tecnología",icono:"☁️",nombre:"Respaldo en la nube",desc:"Tus datos a salvo en Google Drive",b:800,p:800,tiempo:"1 día",tipo:"Extra"},
+{sec:"Tecnología",icono:"🔗",nombre:"Conexión con Google",desc:"Sheets, calendario y Maps conectados",b:1500,p:1500,tiempo:"2 a 3 días",tipo:"Extra"}
+];
+let seccion="Todo",actual=null,plan="Básico",toques=0,ultimoToque=0;
+let modoAcceso="entrar",claveTemporal="";
+const secciones=["Todo",...new Set(productos.map(x=>x.sec))];
+function dinero(n){return "C$ "+Math.round(n).toLocaleString("es-NI")}
+function abrirInfo(){document.getElementById("infoVentana").style.display="block"}
+function cerrarInfo(){document.getElementById("infoVentana").style.display="none"}
+async function compartirJT(){
+ const datos={title:"JT Soluciones Digitales",text:"Aplicaciones y páginas para negocios en Matagalpa. Mira el catálogo:",url:location.href};
+ if(navigator.share){try{await navigator.share(datos)}catch(e){}}
+ else{window.open("https://wa.me/?text="+encodeURIComponent(datos.text+" "+datos.url),"_blank")}
+}
+function toqueLogo(){
+ const ahora=Date.now();
+ if(ahora-ultimoToque>2500)toques=0;
+ ultimoToque=ahora;toques++;
+ if(toques>=5){toques=0;modoDueno()}
+}
+function verClave(){
+ const campo=document.getElementById("accesoClave");
+ campo.type=campo.type==="password"?"text":"password";
+}
+function mostrarAcceso(modo,titulo,texto,boton){
+ modoAcceso=modo;
+ document.getElementById("accesoTitulo").textContent=titulo;
+ document.getElementById("accesoTexto").textContent=texto;
+ document.getElementById("accesoBoton").textContent=boton;
+ document.getElementById("accesoError").textContent="";
+ const campo=document.getElementById("accesoClave");
+ campo.value="";campo.type="password";
+ document.getElementById("accesoFondo").style.display="flex";
+ setTimeout(()=>campo.focus(),100);
+}
+function cerrarAcceso(){document.getElementById("accesoFondo").style.display="none"}
+function errorAcceso(mensaje){
+ document.getElementById("accesoError").textContent=mensaje;
+ const caja=document.getElementById("accesoCaja");
+ caja.classList.remove("temblar");void caja.offsetWidth;caja.classList.add("temblar");
+  }function chips(){document.getElementById("chips").innerHTML=secciones.map(s=>`<button class="chip ${s===seccion?'activo':''}" onclick="seccion='${s}';pintar()">${s}</button>`).join("")}
+function pintar(){
+ chips();const q=document.getElementById("buscar").value.toLowerCase();let html="";
+ secciones.slice(1).forEach(sec=>{
+  const lista=productos.filter(p=>(seccion==="Todo"||p.sec===seccion)&&p.sec===sec&&(p.nombre+p.desc+p.sec).toLowerCase().includes(q));
+  if(!lista.length)return;
+  html+=`<h2>${sec}</h2><div class="grid">`+lista.map(p=>`
+   <div class="card" onclick="abrir('${p.nombre}')">
+    <div class="icono">${p.icono}</div><div class="nombre">${p.nombre}</div>
+    <div class="desc">${p.desc}</div><div class="tipo">${p.tipo} · ${p.tiempo}</div>
+    <div class="precio">Desde ${dinero(p.b)}</div></div>`).join("")+"</div>";
+ });
+ document.getElementById("catalogo").innerHTML=html||"<div class='seccion'>No encontré eso. Prueba con fiado, citas o precios.</div>";
+}
+function abrir(nombre){actual=productos.find(p=>p.nombre===nombre);plan="Básico";detalle();document.getElementById("panel").style.display="flex"}
+function cerrar(){document.getElementById("panel").style.display="none"}
+function detalle(){
+ const p=actual,precio=plan==="Básico"?p.b:p.p,anticipo=Math.round(precio/2);
+ document.getElementById("detalle").innerHTML=`
+ <div style="font-size:44px">${p.icono}</div><h2 style="padding:0">${p.nombre}</h2><p>${p.desc}</p>
+ <p><b>Tipo:</b> ${p.tipo} · <b>Tiempo:</b> ${p.tiempo}</p>
+ <div class="planes">
+  <div class="plan ${plan==='Básico'?'sel':''}" onclick="plan='Básico';detalle()">
+   <h3 class="basico">Básico</h3><b>${dinero(p.b)}</b>
+   <p>✅ Lo esencial funcionando<br>✅ ${p.tipo==="Enlace"?"Enlace para WhatsApp y QR":"Aplicación en tu teléfono"}<br>✅ Tu nombre y tus colores<br>✅ Te enseño a usarlo</p></div>
+  <div class="plan ${plan==='Premium'?'sel':''}" onclick="plan='Premium';detalle()">
+   <h3 class="premium">Premium ⭐</h3><b>${dinero(p.p)}</b>
+   <p>✅ Todo lo del Básico<br>✅ Enlace propio e instalable como app<br>✅ Respaldo en la nube<br>✅ Conexión con Google<br>✅ Soporte prioritario</p></div>
+ </div>
+ <div class="seccion" style="margin:14px 0"><b>Total ${plan}: ${dinero(precio)}</b><br>
+ Anticipo 50%: ${dinero(anticipo)} · Al entregar: ${dinero(precio-anticipo)}<br>
+ 🛡️ Si no funciona en tu teléfono, no pagas el resto.</div>
+ <button class="btn" onclick="cotizar()">💬 Cotizar por WhatsApp</button>`;
+}
+function cotizar(){
+ const p=actual,precio=plan==="Básico"?p.b:p.p;
+ const texto=`Hola JT, quiero cotizar: ${p.nombre} en plan ${plan} por ${dinero(precio)}. ¿Me das más información?`;
+ window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`,"_blank");
+  }let ventas=[];
+try{ventas=JSON.parse(localStorage.getItem("jtVentas")||"[]")}catch(e){ventas=[]}
+function guardarVentas(){try{localStorage.setItem("jtVentas",JSON.stringify(ventas))}catch(e){}}
+function claveGuardada(){try{return localStorage.getItem("jtClave")}catch(e){return null}}
+function modoDueno(){
+ if(!claveGuardada())mostrarAcceso("crear","Crea tu clave secreta","Primera vez: elige tu clave de dueño","Crear clave");
+ else mostrarAcceso("entrar","Acceso del dueño","Escribe tu clave secreta","Entrar a la consola");
+}
+function cambiarClave(){mostrarAcceso("cambiarActual","Cambiar clave","Escribe tu clave actual","Continuar")}
+function confirmarAcceso(){
+ const clave=document.getElementById("accesoClave").value;
+ if(!clave){errorAcceso("Escribe tu clave");return;}
+ if(modoAcceso==="crear"){
+  claveTemporal=clave;
+  mostrarAcceso("crearRepetir","Confirma tu clave","Repítela igual para guardarla","Guardar y entrar");
+ }else if(modoAcceso==="crearRepetir"){
+  if(clave!==claveTemporal){errorAcceso("No coinciden, inténtalo otra vez");return;}
+  try{localStorage.setItem("jtClave",clave)}catch(e){}
+  cerrarAcceso();abrirConsola();
+ }else if(modoAcceso==="entrar"){
+  if(clave!==claveGuardada()){errorAcceso("Acceso denegado");return;}
+  cerrarAcceso();abrirConsola();
+ }else if(modoAcceso==="cambiarActual"){
+  if(clave!==claveGuardada()){errorAcceso("Clave actual incorrecta");return;}
+  mostrarAcceso("cambiarNueva","Clave nueva","Escribe tu clave nueva","Continuar");
+ }else if(modoAcceso==="cambiarNueva"){
+  claveTemporal=clave;
+  mostrarAcceso("cambiarRepetir","Confirma tu clave nueva","Repítela igual para guardarla","Guardar clave nueva");
+ }else if(modoAcceso==="cambiarRepetir"){
+  if(clave!==claveTemporal){errorAcceso("No coinciden, no se cambió nada");return;}
+  try{localStorage.setItem("jtClave",clave)}catch(e){}
+  cerrarAcceso();alert("✅ Clave cambiada. La vieja ya no sirve.");
+ }
+}
+function abrirConsola(){document.getElementById("consolaVentana").style.display="block";pintarConsola()}
+function salirConsola(){document.getElementById("consolaVentana").style.display="none"}
+function agrupar(clave){
+ const mapa={};
+ ventas.forEach(v=>{const k=v[clave]||"Otro";mapa[k]=(mapa[k]||0)+Number(v.monto||0)});
+ return Object.entries(mapa).sort((a,b)=>b[1]-a[1]);
+}
+function barras(datos){
+ if(!datos.length)return "<div class='vacio'>Sin datos todavía</div>";
+ const max=Math.max(...datos.map(d=>d[1]),1);
+ return datos.map(d=>`<div class="barraFila"><div class="fila"><span>${d[0]}</span><span>${dinero(d[1])}</span></div>
+ <div class="barraFondo"><div class="barraValor" style="width:${Math.round(d[1]/max*100)}%"></div></div></div>`).join("");
+}
+function linea(){
+ if(!ventas.length)return "<div class='vacio'>Registra tu primera venta y aquí nace tu gráfica</div>";
+ const mapa={};
+ ventas.forEach(v=>{mapa[v.fecha]=(mapa[v.fecha]||0)+Number(v.monto||0)});
+ const porDia=Object.entries(mapa).reverse();
+ const max=Math.max(...porDia.map(d=>d[1]),1);
+ const puntos=porDia.map((d,i)=>{
+  const x=porDia.length===1?160:20+i*(280/(porDia.length-1));
+  const y=130-(d[1]/max*105);
+  return x+","+y;
+ }).join(" ");
+ return `<svg viewBox="0 0 320 150" style="width:100%">
+ <polyline points="${puntos}" fill="none" stroke="#00d4ff" stroke-width="4" stroke-linejoin="round"/>
+ ${porDia.map((d,i)=>{const x=porDia.length===1?160:20+i*(280/(porDia.length-1));const y=130-(d[1]/max*105);
+ return `<circle cx="${x}" cy="${y}" r="5" fill="#00ff9d"/><text x="${x}" y="148" fill="#7fb3d5" font-size="9" text-anchor="middle">${d[0]}</text>`}).join("")}
+ </svg>`;
+}
+function respaldar(){
+ const datos={ventas,fecha:new Date().toISOString()};
+ const archivo=new Blob([JSON.stringify(datos,null,2)],{type:"application/json"});
+ const enlace=document.createElement("a");
+ enlace.href=URL.createObjectURL(archivo);
+ enlace.download="respaldo-jt.json";
+ enlace.click();
+ try{localStorage.setItem("jtRespaldo",new Date().toLocaleString("es-NI"))}catch(e){}
+ pintarConsola();
+ alert("☁️ Respaldo creado. Súbelo a tu Google Drive para guardarlo en la nube.");
+}
+function restaurarRespaldo(evento){
+ const archivo=evento.target.files[0];
+ if(!archivo)return;
+ const lector=new FileReader();
+ lector.onload=function(){
+  try{
+   const datos=JSON.parse(lector.result);
+   ventas=Array.isArray(datos.ventas)?datos.ventas:[];
+   guardarVentas();pintarConsola();
+   alert("✅ Respaldo restaurado.");
+  }catch(e){alert("Ese archivo no es un respaldo JT válido");}
+ };
+ lector.readAsText(archivo);
+  }function pintarConsola(){
+ const total=ventas.reduce((a,v)=>a+Number(v.monto||0),0);
+ const meta=10000,avance=Math.min(100,Math.round(total/meta*100));
+ const promedio=ventas.length?total/ventas.length:0;
+ const ultimoRespaldo=localStorage.getItem("jtRespaldo")||"Nunca";
+ const rangos=[
+  ["C$ 0 a 500",ventas.filter(v=>v.monto<=500).reduce((a,v)=>a+Number(v.monto),0)],
+  ["C$ 501 a 1,500",ventas.filter(v=>v.monto>500&&v.monto<=1500).reduce((a,v)=>a+Number(v.monto),0)],
+  ["C$ 1,501 a 3,000",ventas.filter(v=>v.monto>1500&&v.monto<=3000).reduce((a,v)=>a+Number(v.monto),0)],
+  ["Más de C$ 3,000",ventas.filter(v=>v.monto>3000).reduce((a,v)=>a+Number(v.monto),0)]
+ ].filter(r=>r[1]>0);
+ const porSeccion=agrupar("seccion");
+ const colores=["#00d4ff","#00ff9d","#f5c542","#ff5c8a","#9b7bff","#ff8a3d"];
+ let acumulado=0;
+ const pastel=total?porSeccion.map((d,i)=>{
+  const inicio=acumulado/total*360;acumulado+=d[1];
+  const fin=acumulado/total*360;
+  return `${colores[i%colores.length]} ${inicio}deg ${fin}deg`;
+ }).join(","):"#12233d 0deg 360deg";
+ document.getElementById("consola").innerHTML=`
+ <div class="fila"><div><h3>🖥️ CONSOLA JT</h3>
+ <div class="estado"><span class="punto"></span> SISTEMA EN LÍNEA · Matagalpa</div></div>
+ <button class="salir" onclick="salirConsola()">Salir</button></div>
+ <div class="marcadores">
+  <div class="marcador"><small>GANADO TOTAL</small><b class="verde">${dinero(total)}</b></div>
+  <div class="marcador"><small>VENTAS</small><b>${ventas.length}</b></div>
+  <div class="marcador"><small>PRODUCTOS</small><b class="celeste">${productos.length}</b></div>
+  <div class="marcador"><small>VENTA PROMEDIO</small><b class="dorado">${dinero(promedio)}</b></div>
+ </div>
+ <div class="bloque"><h4>🎯 META C$ 10,000 · ${avance}%</h4>
+ <div class="meta"><div style="width:${avance}%"></div></div>
+ <div class="fila"><span>Te faltan</span><span>${dinero(Math.max(0,meta-total))}</span></div></div>
+ <div class="bloque"><h4>☁️ SINCRONIZACIÓN GOOGLE</h4>
+ <div class="fila"><span>Estado</span><span class="verde">● Respaldo listo</span></div>
+ <div class="googleFila"><span>🟡 <b>Google Drive</b><br><small>Respaldo de ventas</small></span>
+ <button class="btnConsola" style="width:auto" onclick="respaldar()">Respaldar</button></div>
+ <div class="googleFila"><span>🟢 <b>Restaurar</b><br><small>Desde tu archivo de Drive</small></span>
+ <button class="btnClave" style="width:auto;margin:0" onclick="document.getElementById('archivoRespaldo').click()">Restaurar</button></div>
+ <div class="googleFila"><span>🔵 <b>Google Sheets</b><br><small>Ventas automáticas Premium</small></span>
+ <button class="btnClave" style="width:auto;margin:0" onclick="alert('Se conecta con el puente de Google del cliente Premium')">Conectar</button></div>
+ <div class="googleFila"><span>🔴 <b>Google Calendar</b><br><small>Citas y recordatorios</small></span>
+ <button class="btnClave" style="width:auto;margin:0" onclick="alert('Se conecta con el puente de Google del cliente Premium')">Conectar</button></div>
+ <div class="fila"><span>Último respaldo</span><span>${ultimoRespaldo}</span></div></div>
+ <div class="bloque"><h4>📈 TENDENCIA DE VENTAS</h4>${linea()}</div>
+ <div class="bloque"><h4>💵 RANGOS DE PAGO</h4>${barras(rangos)}</div>
+ <div class="bloque"><h4>🧩 VENTAS POR SECCIÓN</h4>
+ <div class="pastel" style="background:conic-gradient(${pastel})"></div>
+ <div class="leyenda">${porSeccion.length?porSeccion.map((d,i)=>`<span style="color:${colores[i%colores.length]}">■</span> ${d[0]} · ${dinero(d[1])}`).join("<br>"):"Sin ventas todavía"}</div></div>
+ <div class="bloque"><h4>🏆 PRODUCTOS MÁS VENDIDOS</h4>${barras(agrupar("producto").slice(0,10))}</div>
+ <div class="bloque"><h4>➕ REGISTRAR VENTA</h4>
+ <select id="vProducto">${productos.map(p=>`<option>${p.nombre}</option>`).join("")}</select>
+ <input id="vMonto" type="number" placeholder="Monto cobrado C$">
+ <button class="btnConsola" onclick="registrarVenta()">Registrar venta</button>
+ <button class="btnClave" onclick="cambiarClave()">🔐 Cambiar clave</button></div>
+ <div class="bloque"><h4>🧾 REGISTRO DE VENTAS</h4>
+ ${ventas.length?`<table><tr><th>Fecha</th><th>Producto</th><th>Monto</th></tr>
+ ${ventas.map(v=>`<tr><td>${v.fecha}</td><td>${v.producto}</td><td>${dinero(v.monto)}</td></tr>`).join("")}</table>`
+ :"<div class='vacio'>Sin ventas todavía. La primera está cerca, socio.</div>"}</div>`;
+}
+function registrarVenta(){
+ const monto=Number(document.getElementById("vMonto").value);
+ if(!monto||monto<=0){alert("Pon el monto cobrado");return;}
+ const nombre=document.getElementById("vProducto").value;
+ const prod=productos.find(p=>p.nombre===nombre);
+ ventas.unshift({producto:nombre,seccion:prod?prod.sec:"Otro",monto,fecha:new Date().toLocaleDateString("es-NI")});
+ guardarVentas();pintarConsola();
+}
+pintar();
+</script>
+</body>
+</html>
