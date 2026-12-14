@@ -234,10 +234,10 @@ function detalle(){
  </div>
  <div class="seccion" style="margin:14px 0"><b>Total ${plan}: ${dinero(precio)}</b><br>
  Anticipo 50%: ${dinero(anticipo)} · Al entregar: ${dinero(precio-anticipo)}<br>
- <div class="row">
-${p.sec==="Comida"?`<button class="btn" onclick="location.href='demos.html?p=${encodeURIComponent(p.nombre)}'">👀 Ver demo en vivo</button>`:""}
+  </div>
 <button class="btn" onclick="cotizar()">💬 Cotizar por WhatsApp</button>
-</div>`;
+`;
+                                                                                        }
 function cotizar(){
  const p=actual,precio=plan==="Básico"?p.b:p.p;
  const texto=`Hola JT, quiero cotizar: ${p.nombre} en plan ${plan} por ${dinero(precio)}. ¿Me das más información?`;
