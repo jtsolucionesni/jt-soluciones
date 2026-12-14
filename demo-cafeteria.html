@@ -82,4 +82,24 @@ const x=document.createElement("button");x.textContent="✕";
 x.style.cssText="position:fixed;top:12px;right:12px;width:42px;height:42px;border-radius:99px;border:0;background:#111;color:#fff;font-size:18px;font-weight:800;z-index:9;box-shadow:0 6px 18px rgba(0,0,0,.35)";
 x.onclick=()=>{location.href="index.html"};document.body.appendChild(x);
 document.getElementById("bar").onclick=()=>
-alert("Esto es una demostración ☕\nEn tu menú real, este botón enviaría el pedido a tu WhatsApp.");</script></body></html>
+alert("Esto es una demostración ☕\nEn tu menú real, este botón enviaría el pedido a tu WhatsApp.")const promo=document.createElement("div");promo.className="panel";
+promo.innerHTML=`<h3>🔥 Promoción de hoy</h3>
+<p class="nom">2x1 en Capuchino hasta las 10am</p>
+<p class="des">Solo en Premium: tus promos se ven así de grandes.</p>`;
+cmp.after(promo);
+const fotos=["☕","☕","🥛","🍫","🍰","🥐","🥕","🍳","🥪"];
+document.querySelectorAll(".item").forEach((it,i)=>{
+const f=document.createElement("span");f.className="foto";
+f.textContent=fotos[i]||"☕";
+f.style.cssText="font-size:34px;background:var(--bg);border-radius:14px;padding:8px;margin-right:12px";
+it.prepend(f)});
+const nivelViejo=nivel;
+nivel=function(p){nivelViejo(p);
+promo.style.display=p?"block":"none";
+document.querySelectorAll(".foto").forEach(f=>f.style.display=p?"block":"none");
+document.querySelector(".badge").textContent=
+p?"DEMO · MENÚ CAFETERÍA PREMIUM · C$3,500":"DEMO · MENÚ CAFETERÍA CLÁSICO · C$2,000";
+document.getElementById("nTxt").textContent=p?
+"Premium C$3,500: fotos, promociones, estilo de lujo y carrito completo.":
+"Clásico C$2,000: menú limpio con precios y WhatsApp, para empezar."};
+nivel(0);;</script></body></html>
