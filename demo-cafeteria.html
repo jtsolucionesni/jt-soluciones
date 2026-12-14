@@ -64,4 +64,22 @@ h+=`<div class="bar" id="bar">🛒 Tu pedido: C$0 · Enviar por WhatsApp</div>
 document.getElementById("app").innerHTML=h;tema(0);
 function add(pr){total+=pr;cant++;
 document.getElementById("bar").textContent=`🛒 ${cant} producto(s) · C$${total} · Enviar por WhatsApp`}
-</script></body></html>
+document.querySelector(".panel").style.display="none";
+const cmp=document.createElement("div");cmp.className="panel";
+cmp.innerHTML=`<h3>⭐ Compara tu nivel</h3><div class="chips">
+<button class="chip" id="bC" onclick="nivel(0)">Clásico</button>
+<button class="chip" id="bP" onclick="nivel(1)">Premium 👑</button></div>
+<p class="des" id="nTxt" style="margin-top:10px"></p>`;
+document.querySelector(".info").after(cmp);
+function nivel(p){tema(p?7:0);
+document.getElementById("bC").classList.toggle("on",!p);
+document.getElementById("bP").classList.toggle("on",!!p);
+document.getElementById("nTxt").textContent=p?
+"Premium: estilo negro dorado, presentación de lujo para tu marca.":
+"Clásico: estilo café crema, limpio y profesional para empezar."}
+nivel(0);
+const x=document.createElement("button");x.textContent="✕";
+x.style.cssText="position:fixed;top:12px;right:12px;width:42px;height:42px;border-radius:99px;border:0;background:#111;color:#fff;font-size:18px;font-weight:800;z-index:9;box-shadow:0 6px 18px rgba(0,0,0,.35)";
+x.onclick=()=>{location.href="index.html"};document.body.appendChild(x);
+document.getElementById("bar").onclick=()=>
+alert("Esto es una demostración ☕\nEn tu menú real, este botón enviaría el pedido a tu WhatsApp.");</script></body></html>
