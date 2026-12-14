@@ -366,7 +366,11 @@ function restaurarRespaldo(evento){
  <div class="googleFila"><span>🔵 <b>Google Sheets</b><br><small>Ventas automáticas Premium</small></span>
  <button class="btnClave" style="width:auto;margin:0" onclick="window.open('https://script.google.com/macros/s/AKfycbyYYFz8AGWIzzeN5gB59WIKEfZeDR6ra5aM9o_8XhouUG4N4HI-AleYr7bDSsFYy70R/exec','_blank')">Conectar</button></div>
  <div class="googleFila"><span>🔴 <b>Google Calendar</b><br><small>Citas y recordatorios</small></span>
- <button class="btnClave" style="width:auto;margin:0" onclick="window.open('https://script.google.com/macros/s/AKfycbxsaBZUa0by6iiItwrF6augwDcyeJWvKjn_7q7vHUTPNjAPC1drEKZ9OaLNxIMv-iPZqw/exec','_blank')">Conectar</button></div>
+<input id="citaServicio" placeholder="Servicio" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
+<input id="citaCliente" placeholder="Cliente" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
+<input id="citaFecha" type="date" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
+<input id="citaHora" type="time" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box">
+<button onclick="var u='https://script.google.com/macros/s/AKfycbxaBZUo8by8t6mF5sugwDcyaJWKp_7q7HUTPNsAPC18EKZ90scNdMwIPzov/exec?servicio='+encodeURIComponent(document.getElementById('citaServicio').value)+'&cliente='+encodeURIComponent(document.getElementById('citaCliente').value)+'&fecha='+document.getElementById('citaFecha').value+'&hora='+document.getElementById('citaHora').value;fetch(u,{mode:'no-cors'}).then(function(){alert('Cita enviada, revisa tu Calendar')})" style="width:100%;padding:14px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:bold">Guardar cita</button>
  <div class="fila"><span>Último respaldo</span><span>${ultimoRespaldo}</span></div></div>
  <div class="bloque"><h4>📈 TENDENCIA DE VENTAS</h4>${linea()}</div>
  <div class="bloque"><h4>💵 RANGOS DE PAGO</h4>${barras(rangos)}</div>
