@@ -1,0 +1,16 @@
+{
+  "name": "JT Soluciones Digitales",
+  "short_name": "JT Soluciones",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "IMG-20261213-WA8024.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
