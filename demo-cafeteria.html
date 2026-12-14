@@ -4,14 +4,64 @@
 <title>Café La Bendición · Demo</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,sans-serif;margin:0}
-body{background:var(--bg);color:var(--tx);padding:14px;max-width:520px;margin:auto;transition:.3s}
+body{background:var(--bg);color:var(--tx);padding:14px;max-width:520px;margin:auto}
 .hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:26px;padding:30px 18px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.28)}
 .em{font-size:56px}h1{font-family:Georgia,serif;font-size:36px;margin:6px 0}
 .badge{display:inline-block;background:rgba(255,255,255,.25);padding:4px 14px;border-radius:99px;font-weight:700;font-size:12px}
 .info{display:flex;gap:8px;margin:12px 0}
-.info div{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px;text-align:center;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.info div{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px;text-align:center;font-size:12px}
 .info b{display:block;font-size:14px;color:var(--ac)}
-.panel{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin:12px 0}
 .panel h3{color:var(--ac);margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:2px solid var(--bd);background:var(--bg);color:var(--tx);padding:8px 13px;border-radius:99px;font-weight
+.chip{border:2px solid var(--bd);background:var(--bg);color:var(--tx);padding:8px 13px;border-radius:99px;font-weight:700}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.cat{font-family:Georgia,serif;font-size:22px;color:var(--ac);margin:22px 4px 10px}
+.item{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:15px;margin-bottom:10px}
+.nom{font-weight:700}.des{font-size:13px;opacity:.7}
+.pr{font-weight:800;color:var(--ac)}
+.add{background:var(--ac);color:#fff;border:0;border-radius:99px;width:38px;height:38px;font-size:20px;font-weight:800}
+.bar{position:sticky;bottom:10px;background:var(--ac);color:#fff;padding:16px;border-radius:16px;text-align:center;font-weight:800;margin-top:18px}
+.nota{text-align:center;font-size:13px;opacity:.65;margin:16px 0}
+</style></head><body>
+<div id="app"></div><script>
+/* EDITABLE: nombre y datos del negocio */
+const NEGOCIO={nombre:"Café La Bendición",emoji:"☕",lema:"Café de Matagalpa · Repostería casera",horario:"7am - 8pm",lugar:"Matagalpa"};
+/* EDITABLE: menú y precios */
+const MENU=[
+["Cafés",[["Espresso","Intenso y aromático",60],["Capuchino","Con espuma de leche",85],["Latte","Suave y cremoso",90],["Mocca","Café con chocolate",95]]],
+["Repostería",[["Cheesecake","De frutos rojos",110],["Croissant","Recién horneado",55],["Pastel de zanahoria","Con nueces",95]]],
+["Desayunos",[["Gallopinto con huevo","Y café incluido",120],["Sándwich de pollo","En pan artesanal",110]]]];
+/* 8 estilos del nivel Cafetería C$2,000 */
+const EST=[
+["Café crema","#fdfbf7","#3b2f2f","#8d6e63","#5d4037","#fff","#e8ded5"],
+["Blanco limpio","#ffffff","#263238","#00897b","#004d40","#fff","#e0e0e0"],
+["Rosa pastel","#fff0f5","#4a2b3a","#d81b60","#880e4f","#fff","#f8bbd0"],
+["Azul marino","#eef3fb","#10243e","#1565c0","#0d2f5c","#fff","#bbdefb"],
+["Morado","#f4eefc","#2d1b4e","#7b1fa2","#4a148c","#fff","#d1c4e9"],
+["Dorado","#fff8e1","#4e342e","#fb8c00","#e65100","#fff","#ffe0b2"],
+["Verde menta","#eef7ee","#1b3a1b","#1eb85c","#128c4a","#fff","#c8e6c9"],
+["Negro dorado","#111111","#f5e9c9","#b8912a","#6d5510","#1c1c1c","#3a3220"]];
+let total=0,cant=0;
+function tema(i){const t=EST[i];
+document.body.style.cssText=`--bg:${t[1]};--tx:${t[2]};--ac:${t[3]};--ac2:${t[4]};--card:${t[5]};--bd:${t[6]}`;
+document.querySelectorAll(".chip").forEach((c,j)=>c.classList.toggle("on",j===i))}
+  let h=`<div class="hero"><div class="em">${NEGOCIO.emoji}</div>
+<span class="badge">DEMO · MENÚ CAFETERÍA · C$2,000</span>
+<h1>${NEGOCIO.nombre}</h1><p>${NEGOCIO.lema}</p></div>
+<div class="info"><div><b>🟢 Abierto</b>Ahora</div>
+<div><b>🕐 ${NEGOCIO.horario}</b>Horario</div>
+<div><b>📍 ${NEGOCIO.lugar}</b>Ubicación</div></div>
+<div class="panel"><h3>🎨 Escoge tu estilo (8 en este nivel)</h3><div class="chips">`;
+EST.forEach((e,i)=>h+=`<button class="chip" onclick="tema(${i})">${e[0]}</button>`);
+h+="</div></div>";
+  MENU.forEach(([cat,items])=>{h+=`<div class="cat">${cat}</div>`;
+items.forEach(([n,des,pr])=>h+=`<div class="item"><div><div class="nom">${n}</div><div class="des">${des}</div></div>
+<div style="display:flex;gap:10px;align-items:center"><span class="pr">C$${pr}</span>
+<button class="add" onclick="add(${pr})">+</button></div></div>`)});
+h+=`<div class="bar" id="bar">🛒 Tu pedido: C$0 · Enviar por WhatsApp</div>
+<p class="nota">Demo de Soluciones NI · Así se vería el menú de tu cafetería</p>`;
+document.getElementById("app").innerHTML=h;tema(0);
+function add(pr){total+=pr;cant++;
+document.getElementById("bar").textContent=`🛒 ${cant} producto(s) · C$${total} · Enviar por WhatsApp`}
+</script></body></html>
