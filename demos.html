@@ -1,45 +1,16 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo en vivo</title>
-<style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif;margin:0}
-body{background:var(--bg);color:var(--tx);padding:16px;max-width:520px;margin:auto}
-h1{font-size:var(--h);text-align:center;color:var(--ac);font-family:var(--font)}
-.sub{text-align:center;opacity:.75;margin:6px 0 16px}
-.badge{display:block;width:max-content;margin:0 auto 14px;background:var(--ac);color:var(--bg);padding:4px 14px;border-radius:99px;font-weight:700;font-size:13px}
-.cat{font-weight:800;color:var(--ac);margin:18px 0 8px;letter-spacing:1px}
-.item{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:12px;margin-bottom:8px;box-shadow:var(--sh)}
-.nom{font-weight:700}.des{font-size:13px;opacity:.7}
-.pr{font-weight:800;color:var(--ac);white-space:nowrap}
-button{background:var(--ac);color:var(--bg);border:0;border-radius:99px;width:34px;height:34px;font-size:18px;font-weight:800}
-.bar{position:sticky;bottom:10px;background:var(--ac);color:var(--bg);padding:14px;border-radius:14px;text-align:center;font-weight:800;margin-top:18px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.qr{width:130px;height:130px;margin:14px auto;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-.qr i{background:var(--tx);border-radius:2px}.qr i:nth-child(3n){opacity:.15}
-.nota{text-align:center;font-size:13px;opacity:.65;margin-top:16px}
-</style></head><body>
-<div id="app"></div>
+<title>Demo</title></head><body>
 <script>
-const p=new URLSearchParams(location.search).get("p")||"Menú Cafetería";
-const D={
-"Lista de precios":{n:"Pulpería La Esquina",s:"Lista de precios actualizada",pr:"C$500",t:["#fff","#222","#555","#fff","#ddd","8px","none","26px","system-ui"],c:0,m:[["Productos",[["Coca Cola 2L","",70],["Arroz 1 lb","",28],["Aceite 1L","",95],["Huevos docena","",85],["Leche 1L","",42]]]]},
-"Menú Fritanga":{n:"Fritanga La Bendición",s:"Sabor casero todas las noches",pr:"C$800",t:["#fff3e0","#3e2723","#e65100","#fff","#ffcc80","16px","0 2px 8px rgba(0,0,0,.08)","30px","system-ui"],c:1,m:[["Fritanga",[["Pollo asado","Con tajadas y ensalada",120],["Carne asada","Con gallopinto",150],["Cerdo frito","Con yuca",130],["Tajadas con queso","",60]]]]},
-"Carta digital QR":{n:"Restaurante El Buen Sabor",s:"Escanea, mira y pide",pr:"C$800",t:["#f7f7f7","#263238","#00897b","#fff","#e0e0e0","14px","0 2px 8px rgba(0,0,0,.06)","28px","system-ui"],c:1,qr:1,m:[["Entradas",[["Sopa del día","",80],["Ensalada fresca","",70]]],["Platos fuertes",[["Pollo a la plancha","",160],["Pescado frito","",190]]]]},
-"Pedidos por WhatsApp":{n:"Comidas Doña Rosa",s:"Arma tu pedido y envíalo por WhatsApp",pr:"C$1,500",t:["#eef7ee","#1b3a1b","#25d366","#fff","#c8e6c9","16px","0 4px 14px rgba(0,0,0,.08)","30px","system-ui"],c:2,m:[["Almuerzos",[["Bistec encebollado","Con arroz y frijoles",170],["Pollo guisado","",150],["Cerdo en salsa","",160]]],["Bebidas",[["Fresco natural","",40],["Gaseosa","",35]]]]},
-"Menú Comedor":{n:"Comedor Las 3 Hermanas",s:"Desayuno, almuerzo y cena",pr:"C$1,500",t:["#fff8e1","#4e342e","#fb8c00","#fff","#ffe0b2","18px","0 4px 14px rgba(0,0,0,.08)","30px","system-ui"],c:2,m:[["Desayuno",[["Gallopinto con huevo","",90],["Nacatamal","",70]]],["Almuerzo",[["Sopa de res","",140],["Pollo asado","",150]]],["Cena",[["Tajadas con queso","",60],["Indio viejo","",110]]]]},
-"Menú Cafetería":{n:"Café La Bendición",s:"Café de Matagalpa, repostería casera",pr:"C$2,000",t:["#fdfbf7","#3b2f2f","#8d6e63","#fff","#e8ded5","20px","0 6px 20px rgba(93,64,55,.12)","34px","Georgia,serif"],c:2,m:[["Cafés",[["Espresso","Intenso y aromático",60],["Capuchino","Con espuma de leche",85],["Latte","Suave y cremoso",90]]],["Repostería",[["Cheesecake","De frutos rojos",110],["Croissant","Recién horneado",55],["Pastel de zanahoria","",95]]]]},
-"Menú Restaurante Premium":{n:"Casa Dorada",s:"Cocina de autor · Experiencia premium",pr:"C$2,500",t:["#111","#f5e9c9","#d4af37","#1c1c1c","#3a3220","20px","0 10px 30px rgba(212,175,55,.18)","36px","Georgia,serif"],c:2,m:[["Entradas",[["Carpaccio de res","Parmesano y rúcula",280],["Ceviche premium","",320]]],["Platos de autor",[["Lomo en salsa de vino","",520],["Salmón a la mantequilla","",580],["Risotto de hongos","",450]]],["Postres",[["Volcán de chocolate","",180]]]]}
-};
-const d=D[p]||D["Menú Cafetería"],t=d.t;
-document.body.style.cssText=`--bg:${t[0]};--tx:${t[1]};--ac:${t[2]};--card:${t[3]};--bd:${t[4]};--r:${t[5]};--sh:${t[6]};--h:${t[7]};--font:${t[8]}`;
-let total=0,cant=0;
-let h=`<span class="badge">DEMO · ${p} · ${d.pr}</span><h1>${d.n}</h1><p class="sub">${d.s}</p>`;
-if(d.qr){h+='<div class="qr">'+'<i></i>'.repeat(49)+'</div><p class="sub">QR de ejemplo para tu mesa</p>'}
-d.m.forEach(([cat,items])=>{h+=`<div class="cat">${cat.toUpperCase()}</div>`;
-items.forEach(([n,des,pr])=>{h+=`<div class="item"><div><div class="nom">${n}</div>${des?`<div class="des">${des}</div>`:""}</div><div style="display:flex;gap:10px;align-items:center"><span class="pr">C$${pr}</span>${d.c?`<button onclick="add(${pr})">+</button>`:""}</div></div>`})});
-h+=`<div class="bar" id="bar">${d.c==2?"🛒 Tu pedido: C$0 · Enviar por WhatsApp":d.c==1?"📲 Pedir por WhatsApp":"Precios sujetos a cambio"}</div>
-<p class="nota">Demo de Soluciones NI · Así se vería el menú de tu negocio</p>`;
-document.getElementById("app").innerHTML=h;
-function add(pr){total+=pr;cant++;
-document.getElementById("bar").textContent=d.c==2?`🛒 ${cant} producto(s) · C$${total} · Enviar por WhatsApp`:`📲 Pedido: C$${total} · Pedir por WhatsApp`}
+const p=new URLSearchParams(location.search).get("p")||"";
+const rutas={
+"Lista de precios":"demo-lista.html",
+"Menú Fritanga":"demo-fritanga.html",
+"Carta digital QR":"demo-qr.html",
+"Pedidos por WhatsApp":"demo-whatsapp.html",
+"Menú Comedor":"demo-comedor.html",
+"Menú Cafetería":"demo-cafeteria.html",
+"Menú Restaurante Premium":"demo-premium.html"};
+location.href=rutas[p]||"demo-cafeteria.html";
 </script></body></html>
