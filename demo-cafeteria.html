@@ -1,105 +1,88 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8">
+<html lang="es">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Café La Bendición · Demo</title>
+<title>Demo Menú Cafetería</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif;margin:0}
-body{background:var(--bg);color:var(--tx);padding:14px;max-width:520px;margin:auto}
-.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:26px;padding:30px 18px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.28)}
-.em{font-size:56px}h1{font-family:Georgia,serif;font-size:36px;margin:6px 0}
-.badge{display:inline-block;background:rgba(255,255,255,.25);padding:4px 14px;border-radius:99px;font-weight:700;font-size:12px}
-.info{display:flex;gap:8px;margin:12px 0}
-.info div{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px;text-align:center;font-size:12px}
-.info b{display:block;font-size:14px;color:var(--ac)}
-.panel{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin:12px 0}
-.panel h3{color:var(--ac);margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:2px solid var(--bd);background:var(--bg);color:var(--tx);padding:8px 13px;border-radius:99px;font-weight:700}
-.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.cat{font-family:Georgia,serif;font-size:22px;color:var(--ac);margin:22px 4px 10px}
-.item{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:15px;margin-bottom:10px}
-.nom{font-weight:700}.des{font-size:13px;opacity:.7}
-.pr{font-weight:800;color:var(--ac)}
-.add{background:var(--ac);color:#fff;border:0;border-radius:99px;width:38px;height:38px;font-size:20px;font-weight:800}
-.bar{position:sticky;bottom:10px;background:var(--ac);color:#fff;padding:16px;border-radius:16px;text-align:center;font-weight:800;margin-top:18px}
-.nota{text-align:center;font-size:13px;opacity:.65;margin:16px 0}
-</style></head><body>
-<div id="app"></div><script>
-/* EDITABLE: nombre y datos del negocio */
-const NEGOCIO={nombre:"Café La Bendición",emoji:"☕",lema:"Café de Matagalpa · Repostería casera",horario:"7am - 8pm",lugar:"Matagalpa"};
-/* EDITABLE: menú y precios */
-const MENU=[
-["Cafés",[["Espresso","Intenso y aromático",60],["Capuchino","Con espuma de leche",85],["Latte","Suave y cremoso",90],["Mocca","Café con chocolate",95]]],
-["Repostería",[["Cheesecake","De frutos rojos",110],["Croissant","Recién horneado",55],["Pastel de zanahoria","Con nueces",95]]],
-["Desayunos",[["Gallopinto con huevo","Y café incluido",120],["Sándwich de pollo","En pan artesanal",110]]]];
-/* 8 estilos del nivel Cafetería C$2,000 */
-const EST=[
-["Café crema","#fdfbf7","#3b2f2f","#8d6e63","#5d4037","#fff","#e8ded5"],
-["Blanco limpio","#ffffff","#263238","#00897b","#004d40","#fff","#e0e0e0"],
-["Rosa pastel","#fff0f5","#4a2b3a","#d81b60","#880e4f","#fff","#f8bbd0"],
-["Azul marino","#eef3fb","#10243e","#1565c0","#0d2f5c","#fff","#bbdefb"],
-["Morado","#f4eefc","#2d1b4e","#7b1fa2","#4a148c","#fff","#d1c4e9"],
-["Dorado","#fff8e1","#4e342e","#fb8c00","#e65100","#fff","#ffe0b2"],
-["Verde menta","#eef7ee","#1b3a1b","#1eb85c","#128c4a","#fff","#c8e6c9"],
-["Negro dorado","#111111","#f5e9c9","#b8912a","#6d5510","#1c1c1c","#3a3220"]];
-let total=0,cant=0;
-function tema(i){const t=EST[i];
-document.body.style.cssText=`--bg:${t[1]};--tx:${t[2]};--ac:${t[3]};--ac2:${t[4]};--card:${t[5]};--bd:${t[6]}`;
-document.querySelectorAll(".chip").forEach((c,j)=>c.classList.toggle("on",j===i))}
-  let h=`<div class="hero"><div class="em">${NEGOCIO.emoji}</div>
-<span class="badge">DEMO · MENÚ CAFETERÍA · C$2,000</span>
-<h1>${NEGOCIO.nombre}</h1><p>${NEGOCIO.lema}</p></div>
-<div class="info"><div><b>🟢 Abierto</b>Ahora</div>
-<div><b>🕐 ${NEGOCIO.horario}</b>Horario</div>
-<div><b>📍 ${NEGOCIO.lugar}</b>Ubicación</div></div>
-<div class="panel"><h3>🎨 Escoge tu estilo (8 en este nivel)</h3><div class="chips">`;
-EST.forEach((e,i)=>h+=`<button class="chip" onclick="tema(${i})">${e[0]}</button>`);
-h+="</div></div>";
-  MENU.forEach(([cat,items])=>{h+=`<div class="cat">${cat}</div>`;
-items.forEach(([n,des,pr])=>h+=`<div class="item"><div><div class="nom">${n}</div><div class="des">${des}</div></div>
-<div style="display:flex;gap:10px;align-items:center"><span class="pr">C$${pr}</span>
-<button class="add" onclick="add(${pr})">+</button></div></div>`)});
-h+=`<div class="bar" id="bar">🛒 Tu pedido: C$0 · Enviar por WhatsApp</div>
-<p class="nota">Demo de Soluciones NI · Así se vería el menú de tu cafetería</p>`;
-document.getElementById("app").innerHTML=h;tema(0);
-function add(pr){total+=pr;cant++;
-document.getElementById("bar").textContent=`🛒 ${cant} producto(s) · C$${total} · Enviar por WhatsApp`}
-document.querySelector(".panel").style.display="none";
-const cmp=document.createElement("div");cmp.className="panel";
-cmp.innerHTML=`<h3>⭐ Compara tu nivel</h3><div class="chips">
-<button class="chip" id="bC" onclick="nivel(0)">Clásico</button>
-<button class="chip" id="bP" onclick="nivel(1)">Premium 👑</button></div>
-<p class="des" id="nTxt" style="margin-top:10px"></p>`;
-document.querySelector(".info").after(cmp);
-function nivel(p){tema(p?7:0);
-document.getElementById("bC").classList.toggle("on",!p);
-document.getElementById("bP").classList.toggle("on",!!p);
-document.getElementById("nTxt").textContent=p?
-"Premium: estilo negro dorado, presentación de lujo para tu marca.":
-"Clásico: estilo café crema, limpio y profesional para empezar."}
-nivel(0);
-const x=document.createElement("button");x.textContent="✕";
-x.style.cssText="position:fixed;top:12px;right:12px;width:42px;height:42px;border-radius:99px;border:0;background:#111;color:#fff;font-size:18px;font-weight:800;z-index:9;box-shadow:0 6px 18px rgba(0,0,0,.35)";
-x.onclick=()=>{location.href="index.html"};document.body.appendChild(x);
-document.getElementById("bar").onclick=()=>
-alert("Esto es una demostración ☕\nEn tu menú real, este botón enviaría el pedido a tu WhatsApp."};const promo=document.createElement("div");promo.className="panel";
-promo.innerHTML=`<h3>🔥 Promoción de hoy</h3>
+:root{--bg:#f4f6fb;--card:#fff;--txt:#1c2430;--mut:#7a8494;--acc:#2563eb;--bor:#e3e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--txt)}
+.wrap{max-width:480px;margin:auto;padding:16px}
+.badge{display:inline-block;background:var(--acc);color:#fff;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:bold}
+h1{margin:10px 0 4px}.sub{color:var(--mut);margin:0 0 14px}
+.panel{background:var(--card);border:1px solid var(--bor);border-radius:18px;padding:16px;margin:14px 0}
+.btn{border:2px solid var(--bor);background:var(--card);color:var(--txt);padding:10px 18px;border-radius:99px;font-weight:bold;cursor:pointer}
+.btn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bor)}
+.foto{font-size:32px;background:var(--bg);border-radius:14px;padding:8px}
+.nom{font-weight:bold}.des{color:var(--mut);font-size:14px}
+.pre{margin-left:auto;font-weight:bold;color:var(--acc)}
+.add{background:var(--acc);color:#fff;border:0;width:36px;height:36px;border-radius:12px;font-size:20px;cursor:pointer}
+.bar{position:sticky;bottom:12px;background:#16a34a;color:#fff;text-align:center;padding:16px;border-radius:18px;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge" id="badge">DEMO · MENÚ CAFETERÍA CLÁSICO · C$2,000</span>
+<h1>☕ Café Aroma</h1>
+<p class="sub">Menú digital de demostración</p>
+<div>
+<button class="btn on" id="b0" onclick="nivel(0)">Clásico</button>
+<button class="btn" id="b1" onclick="nivel(1)">Premium 👑</button>
+</div>
+<p class="des" id="nTxt"></p>
+<div class="panel" id="promo" style="display:none">
+<h3>🔥 Promoción de hoy</h3>
 <p class="nom">2x1 en Capuchino hasta las 10am</p>
-<p class="des">Solo en Premium: tus promos se ven así de grandes.</p>`;
-cmp.after(promo);
-const fotos=["☕","☕","🥛","🍫","🍰","🥐","🥕","🍳","🥪"];
-document.querySelectorAll(".item").forEach((it,i)=>{
-const f=document.createElement("span");f.className="foto";
-f.textContent=fotos[i]||"☕";
-f.style.cssText="font-size:34px;background:var(--bg);border-radius:14px;padding:8px;margin-right:12px";
-it.prepend(f)});
-const nivelViejo=nivel;
-nivel=function(p){nivelViejo(p);
-promo.style.display=p?"block":"none";
-document.querySelectorAll(".foto").forEach(f=>f.style.display=p?"block":"none");
-document.querySelector(".badge").textContent=
-p?"DEMO · MENÚ CAFETERÍA PREMIUM · C$3,500":"DEMO · MENÚ CAFETERÍA CLÁSICO · C$2,000";
-document.getElementById("nTxt").textContent=p?
-"Premium C$3,500: fotos, promociones, estilo de lujo y carrito completo.":
-"Clásico C$2,000: menú limpio con precios y WhatsApp, para empezar."};
-nivel(0);;</script></body></html>
+<p class="des">Solo en Premium: tus promociones se ven así de grandes.</p>
+</div>
+<div class="panel" id="menu"></div>
+<div class="bar" id="bar">🛒 Ver pedido · C$0</div>
+</div>
+<script>
+var MENU=[
+["Espresso","Café concentrado","☕",60],
+["Capuchino","Con espuma de leche","☕",90],
+["Latte","Suave y cremoso","🥛",95],
+["Mocca","Café con chocolate","🍫",110],
+["Pastel de chocolate","Rebanada grande","🍰",120],
+["Croissant","Recién horneado","🥐",70],
+["Pastel de zanahoria","Con nueces","🥕",110],
+["Desayuno completo","Huevos, pan y café","🍳",180],
+["Sándwich de pollo","Con papas","🥪",150]
+];
+var total=0, premium=0;
+var menu=document.getElementById("menu");
+MENU.forEach(function(m){
+var d=document.createElement("div");
+d.className="item";
+d.innerHTML='<span class="foto" style="display:none">'+m[2]+'</span><div><div class="nom">'+m[0]+'</div><div class="des">'+m[1]+'</div></div><div class="pre">C$'+m[3]+'</div>';
+var b=document.createElement("button");
+b.className="add"; b.textContent="+";
+b.onclick=function(){total+=m[3];document.getElementById("bar").textContent="🛒 Ver pedido · C$"+total;};
+d.appendChild(b);
+menu.appendChild(d);
+});
+function nivel(p){
+premium=p;
+document.getElementById("b0").className="btn"+(p?"":" on");
+document.getElementById("b1").className="btn"+(p?" on":"");
+document.getElementById("promo").style.display=p?"block":"none";
+document.querySelectorAll(".foto").forEach(function(f){f.style.display=p?"block":"none";});
+document.getElementById("badge").textContent=p?"DEMO · MENÚ CAFETERÍA PREMIUM · C$3,500":"DEMO · MENÚ CAFETERÍA CLÁSICO · C$2,000";
+document.getElementById("nTxt").textContent=p?"Premium C$3,500: fotos, promociones y carrito completo.":"Clásico C$2,000: menú limpio con precios y WhatsApp, para empezar.";
+var r=document.documentElement.style;
+r.setProperty("--bg",p?"#171208":"#f4f6fb");
+r.setProperty("--card",p?"#241a0d":"#ffffff");
+r.setProperty("--txt",p?"#f5e9d3":"#1c2430");
+r.setProperty("--mut",p?"#c9b48a":"#7a8494");
+r.setProperty("--acc",p?"#d4a017":"#2563eb");
+r.setProperty("--bor",p?"#4a3814":"#e3e8f0");
+}
+document.getElementById("bar").onclick=function(){
+alert("Esto es una demostración.\nEn tu menú real, el pedido llega a tu WhatsApp.");
+};
+nivel(0);
+</script>
+</body>
+</html>
