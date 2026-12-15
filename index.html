@@ -413,5 +413,11 @@ pintar();
    box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:999;font-family:sans-serif;">
    💬 Pedir por WhatsApp
 </a>
-<style>body{padding-bottom:110px} a[href*="wa.me"]{animation:palpitar 1.5s infinite} @keyframes palpitar{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}</style></body>
+<style>body{padding-bottom:110px} a[href*="wa.me"]{touch-action:none;cursor:grab}</style>
+<script>
+let b=document.querySelector('a[href*="wa.me"]'),x,y,m=false;
+b.addEventListener('touchstart',e=>{let t=e.touches[0],r=b.getBoundingClientRect();x=t.clientX-r.left;y=t.clientY-r.top;m=false},{passive:true});
+b.addEventListener('touchmove',e=>{let t=e.touches[0];m=true;b.style.left=(t.clientX-x)+'px';b.style.top=(t.clientY-y)+'px';b.style.right='auto';b.style.bottom='auto';e.preventDefault()},{passive:false});
+b.addEventListener('click',e=>{if(m)e.preventDefault()});
+</script></body>
 </html>
